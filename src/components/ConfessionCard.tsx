@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Heart, MessageCircle, Share2, MoreHorizontal, ShieldCheck } from "lucide-react";
 import { Confession } from "../types";
 import { cn } from "../lib/utils";
@@ -43,7 +43,7 @@ export const ConfessionCard: React.FC<ConfessionCardProps> = ({ confession }) =>
       </div>
 
       {/* Content */}
-      <Link to={`/confession/${confession.id}`} className="relative z-10 space-y-4 block">
+      <Link href={`/confession/${confession.id}`} className="relative z-10 space-y-4 block">
         <p className="text-lg leading-relaxed text-white/90 font-medium">
           {confession.content}
         </p>
@@ -79,7 +79,7 @@ export const ConfessionCard: React.FC<ConfessionCardProps> = ({ confession }) =>
             <span className="text-sm font-bold text-white/40 group-hover/btn:text-red-500">{confession.likes}</span>
           </button>
           
-          <Link to={`/confession/${confession.id}`} className="flex items-center gap-2 group/btn">
+          <Link href={`/confession/${confession.id}`} className="flex items-center gap-2 group/btn">
             <div className="p-2.5 rounded-full bg-white/5 group-hover/btn:bg-secondary/10 transition-all">
               <MessageCircle className="w-5 h-5 text-white/40 group-hover/btn:text-secondary transition-all" />
             </div>

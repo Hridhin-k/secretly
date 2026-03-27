@@ -1,11 +1,15 @@
+"use client";
+
 import React from "react";
-import { NavLink } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Home, TrendingUp, Bell, MessageSquare, Shield, Settings, LogOut, PlusCircle } from "lucide-react";
 import { cn } from "../lib/utils";
 import { NewConfessionModal } from "./NewConfessionModal";
 
 export const Sidebar = () => {
   const [isModalOpen, setIsModalOpen] = React.useState(false);
+  const pathname = usePathname();
 
   const navItems = [
     { icon: Home, label: "Home", path: "/" },
@@ -27,19 +31,17 @@ export const Sidebar = () => {
 
         <nav className="flex-1 space-y-2">
           {navItems.map((item) => (
-            <NavLink
+            <Link
               key={item.path}
-              to={item.path}
-              className={({ isActive }) =>
-                cn(
-                  "sidebar-link",
-                  isActive && "active"
-                )
-              }
+              href={item.path}
+              className={cn(
+                "sidebar-link",
+                pathname === item.path && "active"
+              )}
             >
               <item.icon className="w-5 h-5" />
               <span className="font-medium">{item.label}</span>
-            </NavLink>
+            </Link>
           ))}
         </nav>
 

@@ -1,19 +1,22 @@
+"use client";
+
 import React from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { MOCK_CONFESSIONS } from "../constants";
-import { ConfessionCard } from "../components/ConfessionCard";
+import { useParams, useRouter } from "next/navigation";
+import { MOCK_CONFESSIONS } from "../../../constants";
+import { ConfessionCard } from "../../../components/ConfessionCard";
 import { ArrowLeft, Send, Smile, Image as ImageIcon } from "lucide-react";
 import { motion } from "motion/react";
 
-export const ConfessionDetail = () => {
-  const { id } = useParams();
-  const navigate = useNavigate();
+export default function ConfessionDetail() {
+  const params = useParams();
+  const router = useRouter();
+  const id = params?.id as string;
   const confession = MOCK_CONFESSIONS.find(c => c.id === id) || MOCK_CONFESSIONS[0];
 
   return (
     <div className="flex-1 max-w-4xl mx-auto space-y-8 py-10 px-6">
       <button 
-        onClick={() => navigate(-1)}
+        onClick={() => router.back()}
         className="flex items-center gap-2 text-white/40 hover:text-white transition-all group"
       >
         <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-all" />
@@ -83,4 +86,4 @@ export const ConfessionDetail = () => {
       </div>
     </div>
   );
-};
+}

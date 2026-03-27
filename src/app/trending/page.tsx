@@ -1,7 +1,9 @@
+"use client";
+
 import React from "react";
 import { TrendingUp, Flame, Star, MessageCircle, Heart, ArrowUpRight, Search } from "lucide-react";
 import { motion } from "motion/react";
-import { cn } from "../lib/utils";
+import { cn } from "../../lib/utils";
 
 const TRENDING_TOPICS = [
   { id: "1", title: "Midnight Regrets", whispers: "12.4k", color: "from-blue-500/20 to-purple-500/20", icon: Star, size: "large" },
@@ -12,7 +14,7 @@ const TRENDING_TOPICS = [
   { id: "6", title: "Night Owls", whispers: "1.5k", color: "from-indigo-500/20 to-blue-500/20", icon: Star, size: "small" },
 ];
 
-export const Trending = () => {
+export default function Trending() {
   return (
     <div className="flex-1 max-w-6xl mx-auto space-y-12 py-12 px-8">
       {/* Header */}
@@ -103,7 +105,7 @@ export const Trending = () => {
           { label: "Total Whispers", value: "1.2M+", icon: MessageCircle, color: "text-primary" },
           { label: "Active Souls", value: "840k", icon: Star, color: "text-secondary" },
           { label: "Secrets Shared", value: "450k", icon: Heart, color: "text-tertiary" },
-          { label: "Vaults Locked", value: "120k", icon: Flame, color: "text-orange-400" },
+          { label: "Vaults Locked", value: "120k", icon: Star, color: "text-orange-400" },
         ].map((stat, i) => (
           <div key={i} className="glass rounded-3xl p-8 space-y-4 hover:bg-white/5 transition-all group">
             <div className={cn("w-12 h-12 rounded-2xl flex items-center justify-center bg-white/5 border border-white/10 group-hover:scale-110 transition-all", stat.color)}>
@@ -118,4 +120,4 @@ export const Trending = () => {
       </div>
     </div>
   );
-};
+}

@@ -1,9 +1,11 @@
-import React from "react";
-import { Shield, Lock, Settings, Bell, Heart, MessageCircle, Share2, MoreHorizontal, ShieldCheck, ArrowRight, Eye, EyeOff } from "lucide-react";
-import { motion } from "motion/react";
-import { cn } from "../lib/utils";
+"use client";
 
-export const Vault = () => {
+import React from "react";
+import { Shield, Lock, Settings, Bell, Heart, MessageCircle, Share2, MoreHorizontal, ShieldCheck, ArrowRight, Eye, EyeOff, Star } from "lucide-react";
+import { motion } from "motion/react";
+import { cn } from "../../lib/utils";
+
+export default function Vault() {
   const [isLocked, setIsLocked] = React.useState(true);
 
   return (
@@ -206,10 +208,4 @@ export const Vault = () => {
       </div>
     </div>
   );
-};
-
-const Star = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-  </svg>
-);
+}

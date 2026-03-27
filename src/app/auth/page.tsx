@@ -1,8 +1,10 @@
+"use client";
+
 import React from "react";
 import { Shield, Lock, Mail, ArrowRight, Github, Twitter, Chrome } from "lucide-react";
 import { motion } from "motion/react";
 
-export const Auth = () => {
+export default function Auth() {
   const [isLogin, setIsLogin] = React.useState(true);
 
   return (
@@ -119,4 +121,4 @@ export const Auth = () => {
       </motion.div>
     </div>
   );
-};
+}

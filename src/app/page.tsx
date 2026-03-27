@@ -1,10 +1,12 @@
+"use client";
+
 import React from "react";
 import { ConfessionCard } from "../components/ConfessionCard";
 import { MOCK_CONFESSIONS } from "../constants";
 import { Sparkles, Filter, ChevronDown } from "lucide-react";
 import { motion } from "motion/react";
 
-export const Home = () => {
+export default function Home() {
   return (
     <div className="flex-1 max-w-4xl mx-auto space-y-10 py-10 px-6">
       {/* Hero Section */}
@@ -77,4 +79,4 @@ export const Home = () => {
       </div>
     </div>
   );
-};
+}

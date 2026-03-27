@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { X, Image as ImageIcon, Smile, Hash, Shield, ArrowRight, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
