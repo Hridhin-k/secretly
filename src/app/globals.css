@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0e0e14;
+  --color-primary: #ea87ff;
+  --color-secondary: #00eefc;
+  --color-tertiary: #ff6b98;
+  --color-surface: #191921;
+  --color-surface-hover: #22222d;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-text-muted: #8e8e93;
+  --color-on-surface: #f6f2fc;
+  --color-on-surface-variant: #acaab3;
+  --color-outline: #76747d;
+  --color-outline-variant: #48474f;
+  --color-surface-container-lowest: #000000;
+  --color-surface-container-low: #13131a;
+  --color-surface-container-highest: #25252e;
+  --color-primary-container: #e470ff;
+  --color-on-primary-fixed: #000000;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-headline: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-white font-sans antialiased selection:bg-primary/30 selection:text-primary;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-surface/60 backdrop-blur-xl border border-border;
+  }
+
+  .glass-hover {
+    @apply hover:bg-surface/80 transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-primary text-background font-bold rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(234,135,255,0.3)];
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-white/5 border border-border hover:bg-white/10 rounded-full transition-all;
+  }
+
+  .input-field {
+    @apply w-full bg-white/5 border border-border rounded-xl px-4 py-3 focus:outline-none focus:border-primary/50 focus:bg-white/10 transition-all;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-4 px-4 py-3 rounded-xl text-text-muted hover:text-white hover:bg-white/5 transition-all;
+  }
+
+  .sidebar-link.active {
+    @apply text-primary bg-primary/10;
+  }
+
+  /* Stitch “Desktop Login” auth shell */
+  .auth-bg-confessional {
+    background: radial-gradient(circle at top left, #1a1a2e 0%, #0e0e14 100%);
+  }
+
+  .auth-glass-card {
+    background: rgba(22, 22, 31, 0.66);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .auth-glow {
+    box-shadow:
+      0 0 70px -16px rgba(234, 135, 255, 0.18),
+      0 20px 55px rgba(0, 0, 0, 0.45);
+  }
+
+  .auth-input {
+    @apply w-full border-none py-3 pl-12 pr-4 text-on-surface placeholder:text-outline/45 outline-none transition-all;
+    background: var(--color-surface-container-lowest);
+    min-height: 48px;
+  }
+
+  .auth-input:focus {
+    @apply ring-1 ring-primary;
+  }
+
+  .auth-input-password {
+    @apply pr-12;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20 transition-all;
+}

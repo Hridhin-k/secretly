@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary-fixed": "#000000",
+                        "on-primary-container": "#400050",
+                        "tertiary-container": "#fc0078",
+                        "on-secondary-fixed": "#003f43",
+                        "surface-container-low": "#13131a",
+                        "inverse-on-surface": "#55545c",
+                        "primary-container": "#e470ff",
+                        "inverse-primary": "#a000c3",
+                        "primary-dim": "#c200ed",
+                        "background": "#0e0e14",
+                        "surface": "#0e0e14",
+                        "surface-container-highest": "#25252e",
+                        "surface-container-lowest": "#000000",
+                        "primary-fixed": "#e470ff",
+                        "on-secondary-fixed-variant": "#005e64",
+                        "on-surface-variant": "#acaab3",
+                        "secondary": "#00eefc",
+                        "tertiary-fixed-dim": "#ff769e",
+                        "surface-variant": "#25252e",
+                        "secondary-fixed-dim": "#00deec",
+                        "on-primary-fixed-variant": "#4f0062",
+                        "outline": "#76747d",
+                        "on-tertiary-fixed": "#380015",
+                        "on-secondary-container": "#e3fdff",
+                        "on-primary": "#520066",
+                        "tertiary-dim": "#e4006c",
+                        "on-background": "#f6f2fc",
+                        "on-tertiary": "#47001d",
+                        "on-surface": "#f6f2fc",
+                        "error": "#ff6e84",
+                        "error-container": "#a70138",
+                        "tertiary-fixed": "#ff8eac",
+                        "error-dim": "#d73357",
+                        "secondary-container": "#006970",
+                        "surface-container": "#191921",
+                        "outline-variant": "#48474f",
+                        "surface-container-high": "#1f1f27",
+                        "on-error": "#490013",
+                        "on-error-container": "#ffb2b9",
+                        "secondary-fixed": "#00eefc",
+                        "surface-dim": "#0e0e14",
+                        "surface-tint": "#ea87ff",
+                        "primary": "#ea87ff",
+                        "tertiary": "#ff6b98",
+                        "primary-fixed-dim": "#dd56ff",
+                        "on-tertiary-container": "#000000",
+                        "inverse-surface": "#fcf8ff",
+                        "surface-bright": "#2b2b35",
+                        "on-tertiary-fixed-variant": "#760035",
+                        "secondary-dim": "#00deec",
+                        "on-secondary": "#005359"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(37, 37, 46, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .bg-confessional {
+            background: radial-gradient(circle at top left, #1a1a2e 0%, #0e0e14 100%);
+        }
+        .glow-effect {
+            box-shadow: 0 0 60px -15px rgba(234, 135, 255, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30 antialiased overflow-hidden">
+<!-- Auth Layout Wrapper -->
+<main class="relative min-h-screen flex flex-col md:flex-row bg-confessional">
+<!-- Deep Purple Ambient Glows -->
+<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-primary/10 blur-[120px] pointer-events-none"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-tertiary/5 blur-[100px] pointer-events-none"></div>
+<!-- Left Side: Brand Visual (Desktop Only) -->
+<section class="hidden md:flex md:w-7/12 relative items-center justify-center p-12 overflow-hidden">
+<div class="relative z-10 max-w-xl">
+<div class="flex items-center gap-4 mb-8">
+<span class="material-symbols-outlined text-5xl text-primary" data-icon="lock_open">lock_open</span>
+<h1 class="text-6xl font-extrabold font-headline tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary-container to-tertiary">
+                        SECRETLY
+                    </h1>
+</div>
+<p class="text-4xl font-headline font-light leading-tight tracking-tight text-on-surface mb-6">
+                    The Digital <span class="italic font-normal text-tertiary">Confessional.</span>
+</p>
+<p class="text-lg text-on-surface-variant font-body leading-relaxed max-w-md">
+                    Speak your truth in the shadows. Share what cannot be said elsewhere. Your identity remains veiled behind layers of encryption and anonymity.
+                </p>
+<!-- Decorative Elements -->
+<div class="mt-16 flex gap-12 items-center">
+<div class="flex flex-col">
+<span class="text-2xl font-bold font-headline text-on-surface">1.2M+</span>
+<span class="text-sm font-label uppercase tracking-widest text-on-surface-variant/60">Confessions</span>
+</div>
+<div class="h-10 w-px bg-outline-variant/30"></div>
+<div class="flex flex-col">
+<span class="text-2xl font-bold font-headline text-on-surface">Zero</span>
+<span class="text-sm font-label uppercase tracking-widest text-on-surface-variant/60">Trace Policy</span>
+</div>
+</div>
+</div>
+<!-- Abstract Background Texture for Left Side -->
+<div class="absolute inset-0 opacity-20 pointer-events-none mix-blend-overlay">
+<img alt="abstract dark textured background" class="w-full h-full object-cover" data-alt="abstract dark charcoal stone texture with subtle highlights and deep shadows for a mysterious editorial feel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8r6fLPUbI0BqN_4UXOz9etserdjtqC59Y5mszhcdol119Chz6qJXjw3D6bqzmU87cHsMbKefmZToZBYM8QSzxmOpn5rY9hDBOJGcZOOcJpPZN3WwcclCpp_hP6T36H6PHigcjMOcKKd8CxQq7pRf8-OI4yEFFSlx26e9_tCZLwBm2cvz80IHC6WAdIC7p7wr5yw4huGxrnKmFUtraRUjLjlfmypD8GVueAzq5yaj5n-v7EJ2U6NtpDUr8EDWuo8m7ADeDyek80zw"/>
+</div>
+</section>
+<!-- Right Side: Auth Card -->
+<section class="w-full md:w-5/12 flex items-center justify-center p-6 md:p-12 relative z-20">
+<div class="w-full max-w-md glass-card rounded-lg p-8 md:p-10 glow-effect border border-outline-variant/10">
+<!-- Mobile Branding (Hidden on Desktop) -->
+<div class="md:hidden flex flex-col items-center mb-10 text-center">
+<span class="material-symbols-outlined text-4xl text-primary mb-2" data-icon="lock_open">lock_open</span>
+<h2 class="text-2xl font-bold font-headline tracking-widest text-primary">SECRETLY</h2>
+</div>
+<div class="mb-10">
+<h2 class="text-2xl font-bold font-headline text-on-surface mb-2">Welcome Back</h2>
+<p class="text-on-surface-variant text-sm">Step back into the veil to resume your secrets.</p>
+</div>
+<form class="space-y-6" onsubmit="return false;">
+<!-- Email Field -->
+<div class="space-y-2">
+<label class="text-xs font-label uppercase tracking-widest text-on-surface-variant font-semibold" for="email">Email Address</label>
+<div class="relative group">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline group-focus-within:text-primary transition-colors" data-icon="mail">mail</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-sm py-4 pl-12 pr-4 text-on-surface placeholder:text-outline/50 focus:ring-1 focus:ring-primary transition-all outline-none" id="email" placeholder="anonymous@soul.com" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="text-xs font-label uppercase tracking-widest text-on-surface-variant font-semibold" for="password">Password</label>
+<a class="text-xs text-secondary hover:underline transition-all" href="#">Lost your key?</a>
+</div>
+<div class="relative group">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline group-focus-within:text-primary transition-colors" data-icon="shield_lock">shield_lock</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-sm py-4 pl-12 pr-12 text-on-surface placeholder:text-outline/50 focus:ring-1 focus:ring-primary transition-all outline-none" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline hover:text-on-surface transition-colors" data-icon="visibility" type="button">visibility</button>
+</div>
+</div>
+<!-- Remember Me Toggle -->
+<div class="flex items-center space-x-3">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-10 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface-variant after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+<span class="text-sm text-on-surface-variant">Keep me veiled (Remember Me)</span>
+</div>
+<!-- Action Button -->
+<button class="w-full py-4 rounded-full bg-gradient-to-r from-primary to-tertiary text-on-primary-fixed font-bold text-sm uppercase tracking-widest shadow-lg shadow-primary/20 active:scale-[0.98] transition-all hover:opacity-90">
+                        Enter the Shadows
+                    </button>
+</form>
+<div class="mt-10 pt-8 border-t border-outline-variant/10 text-center">
+<p class="text-on-surface-variant text-sm">
+                        New to the digital confessional? 
+                        <a class="text-primary font-semibold hover:text-primary-container transition-colors ml-1" href="#">Create an Identity</a>
+</p>
+</div>
+</div>
+<!-- Footer Meta for Auth Card -->
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 w-full text-center px-4">
+<p class="text-[10px] font-label text-outline uppercase tracking-widest flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xs" data-icon="verified_user">verified_user</span>
+                    End-to-End Encryption Enabled
+                </p>
+</div>
+</section>
+</main>
+<!-- Fixed Glass Header (For Mobile Experience) -->
+<header class="md:hidden fixed top-0 w-full z-50 bg-surface-variant/40 backdrop-blur-md px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="lock_open">lock_open</span>
+<span class="font-headline font-bold text-lg tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-primary to-tertiary uppercase">SECRETLY</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant" data-icon="help_outline">help_outline</button>
+</header>
+</body></html>

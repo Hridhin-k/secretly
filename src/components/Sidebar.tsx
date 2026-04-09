@@ -1,19 +1,27 @@
+"use client";
+
 import React from "react";
-import { NavLink } from "react-router-dom";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { Home, TrendingUp, Bell, MessageSquare, Shield, Settings, LogOut, PlusCircle } from "lucide-react";
 import { cn } from "../lib/utils";
 import { NewConfessionModal } from "./NewConfessionModal";
+import { useAppData } from "../config/site-config-context";
+import { CORE_NAV_ITEMS, useHideStaticData } from "../dev/hide-static-data";
+import { useAuth } from "../auth/auth-provider";
 
 export const Sidebar = () => {
+  const appData = useAppData();
+  const router = useRouter();
   const [isModalOpen, setIsModalOpen] = React.useState(false);
+  const pathname = usePathname();
+  const { logout } = useAuth();
+  const { hideStaticData } = useHideStaticData();
+  const navItems = (hideStaticData ? CORE_NAV_ITEMS : appData.sidebar.navItems).filter(
+    (item) => item.path !== "/messages" && item.label.toLowerCase() !== "messages",
+  );
 
-  const navItems = [
-    { icon: Home, label: "Home", path: "/" },
-    { icon: TrendingUp, label: "Trending", path: "/trending" },
-    { icon: Bell, label: "Notifications", path: "/notifications" },
-    { icon: MessageSquare, label: "Messages", path: "/messages" },
-    { icon: Shield, label: "Vault", path: "/vault" },
-  ];
+  const iconMap = { Home, TrendingUp, Bell, MessageSquare, Shield };
 
   return (
     <>
@@ -26,21 +34,20 @@ export const Sidebar = () => {
         </div>
 
         <nav className="flex-1 space-y-2">
-          {navItems.map((item) => (
-            <NavLink
+          {navItems.map((item) => {
+            const ItemIcon = iconMap[item.icon];
+
+            return (
+            <Link
               key={item.path}
-              to={item.path}
-              className={({ isActive }) =>
-                cn(
-                  "sidebar-link",
-                  isActive && "active"
-                )
-              }
+              href={item.path}
+              className={cn("sidebar-link", pathname === item.path && "active")}
             >
-              <item.icon className="w-5 h-5" />
+              <ItemIcon className="w-5 h-5" />
               <span className="font-medium">{item.label}</span>
-            </NavLink>
-          ))}
+            </Link>
+            );
+          })}
         </nav>
 
         <div className="mt-auto space-y-4">
@@ -57,7 +64,13 @@ export const Sidebar = () => {
               <Settings className="w-5 h-5" />
               <span>Settings</span>
             </button>
-            <button className="sidebar-link w-full text-red-400 hover:text-red-300 hover:bg-red-500/10">
+            <button
+              onClick={async () => {
+                await logout();
+                router.replace("/auth");
+              }}
+              className="sidebar-link w-full text-red-400 hover:text-red-300 hover:bg-red-500/10"
+            >
               <LogOut className="w-5 h-5" />
               <span>Logout</span>
             </button>
