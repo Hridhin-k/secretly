@@ -3,7 +3,7 @@ import "./globals.css";
 import { AppShell } from "../components/AppShell";
 import { AuthProvider } from "../auth/auth-provider";
 import { MockSocialProvider } from "../social/mock-social";
-import { HideStaticDataProvider, StaticDataDevButton } from "../dev/hide-static-data";
+import { HideStaticDataProvider } from "../dev/hide-static-data";
 import { SiteConfigProvider } from "../config/site-config-context";
 
 export const metadata: Metadata = {
@@ -23,7 +23,6 @@ export default function RootLayout({
           <HideStaticDataProvider>
             <SiteConfigProvider>
               <MockSocialProvider>
-                <StaticDataDevButton />
                 <AppShell>{children}</AppShell>
               </MockSocialProvider>
             </SiteConfigProvider>

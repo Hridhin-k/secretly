@@ -79,7 +79,7 @@ export function UserProfile() {
 
   if (loading) {
     return (
-      <div className="flex-1 max-w-4xl mx-auto py-10 px-6 space-y-4">
+      <div className="flex-1 max-w-4xl mx-auto py-6 sm:py-10 px-1 sm:px-4 lg:px-6 space-y-4">
         <div className="h-28 rounded-3xl bg-white/5 animate-pulse" />
         <div className="h-48 rounded-3xl bg-white/5 animate-pulse" />
       </div>
@@ -87,14 +87,14 @@ export function UserProfile() {
   }
 
   if (!data) {
-    return <div className="flex-1 max-w-4xl mx-auto py-10 px-6 text-white/60">{error ?? "Profile not found."}</div>;
+    return <div className="flex-1 max-w-4xl mx-auto py-6 sm:py-10 px-1 sm:px-4 lg:px-6 text-white/60">{error ?? "Profile not found."}</div>;
   }
 
   const p = data.profile;
 
   return (
-    <div className="flex-1 max-w-4xl mx-auto space-y-8 py-10 px-6">
-      <section className="glass rounded-3xl p-6 md:p-8 flex flex-col md:flex-row gap-6 md:items-center md:justify-between">
+    <div className="flex-1 max-w-4xl mx-auto space-y-6 sm:space-y-8 py-6 sm:py-10 px-1 sm:px-4 lg:px-6">
+      <section className="glass rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 flex flex-col md:flex-row gap-4 sm:gap-6 md:items-center md:justify-between">
         <div className="flex items-center gap-4">
           <img
             src={safeAvatarSrc(p.avatarUrl)}
@@ -103,7 +103,7 @@ export function UserProfile() {
             referrerPolicy="no-referrer"
           />
           <div>
-            <h1 className="text-3xl font-display font-black tracking-tight">{p.username}</h1>
+            <h1 className="text-2xl sm:text-3xl font-display font-black tracking-tight break-words">{p.username}</h1>
             <p className="text-sm text-white/45">{p.levelLabel}</p>
             <div className="mt-2 text-xs text-white/55 flex gap-4">
               <span>{p.followersCount} followers</span>
@@ -163,11 +163,11 @@ export function UserProfile() {
       </section>
 
       {p.isSelf && data.followers.length > 0 && (
-        <section className="glass rounded-3xl p-6 space-y-4">
+        <section className="glass rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-4">
           <h2 className="text-lg font-display font-black">Followers</h2>
           <div className="space-y-2">
             {data.followers.map((f) => (
-              <div key={f.id} className="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2">
+              <div key={f.id} className="flex items-center justify-between gap-3 rounded-xl bg-white/5 px-3 py-2">
                 <div className="flex items-center gap-3">
                   <img
                     src={safeAvatarSrc(f.avatarUrl)}

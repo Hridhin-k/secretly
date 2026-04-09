@@ -148,19 +148,19 @@ export const Auth = () => {
         </section>
 
         {/* Right: form card */}
-        <section className="relative z-20 flex w-full flex-1 items-center justify-center p-4 sm:p-5 md:w-[44%] md:border-l md:border-black/25 md:p-10">
+        <section className="relative z-20 flex w-full flex-1 items-start sm:items-center justify-center p-3 sm:p-5 md:w-[44%] md:border-l md:border-black/25 md:p-10">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: "easeOut" }}
-            className="auth-glow auth-glass-card relative w-full max-w-[460px] rounded-[1.5rem] sm:rounded-[2rem] border border-outline-variant/20 p-5 sm:p-6 md:p-9"
+            className="auth-glow auth-glass-card relative w-full max-w-[460px] mt-3 sm:mt-0 rounded-[1.25rem] sm:rounded-[2rem] border border-outline-variant/20 p-4 sm:p-6 md:p-9"
           >
-            <div className="mb-5 flex flex-col items-center text-center md:hidden">
+            <div className="mb-4 sm:mb-5 flex flex-col items-center text-center md:hidden">
               <LockOpen className="mb-1.5 h-8 w-8 text-primary" />
               <h2 className="font-headline text-xl font-bold tracking-widest text-primary">SECRETLY</h2>
             </div>
 
-            <div className="mb-5 sm:mb-6">
+            <div className="mb-4 sm:mb-6">
               <div className="mb-4 grid grid-cols-2 gap-2 rounded-xl sm:rounded-2xl border border-outline-variant/20 bg-surface-container-low/60 p-1.5">
                 <button
                   type="button"
@@ -205,7 +205,7 @@ export const Auth = () => {
               </p>
             </div>
 
-            <form className="space-y-4" onSubmit={handleSubmit}>
+            <form className="space-y-3 sm:space-y-4" onSubmit={handleSubmit}>
               <div className="space-y-1.5">
                 <label
                   htmlFor="auth-email"
@@ -392,7 +392,7 @@ export const Auth = () => {
           </motion.div>
 
           {!hideStaticData && (
-          <p className="absolute bottom-6 left-1/2 flex w-full -translate-x-1/2 items-center justify-center gap-2 px-4 font-sans text-[10px] font-semibold uppercase tracking-widest text-outline">
+          <p className="absolute bottom-4 sm:bottom-6 left-1/2 hidden sm:flex w-full -translate-x-1/2 items-center justify-center gap-2 px-4 font-sans text-[10px] font-semibold uppercase tracking-widest text-outline">
             <BadgeCheck className="h-3 w-3 shrink-0" aria-hidden />
             End-to-End Encryption Enabled
           </p>

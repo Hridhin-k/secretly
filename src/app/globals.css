@@ -36,7 +36,7 @@
 
 @layer base {
   body {
-    @apply bg-background text-white font-sans antialiased selection:bg-primary/30 selection:text-primary;
+    @apply bg-background text-white font-sans antialiased selection:bg-primary/30 selection:text-primary overflow-x-hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -54,11 +54,11 @@
   }
 
   .btn-primary {
-    @apply px-6 py-3 bg-primary text-background font-bold rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(234,135,255,0.3)];
+    @apply px-5 sm:px-6 py-2.5 sm:py-3 bg-primary text-background text-sm sm:text-base font-bold rounded-full hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(234,135,255,0.3)];
   }
 
   .btn-secondary {
-    @apply px-6 py-3 bg-white/5 border border-border hover:bg-white/10 rounded-full transition-all;
+    @apply px-5 sm:px-6 py-2.5 sm:py-3 bg-white/5 border border-border hover:bg-white/10 text-sm sm:text-base rounded-full transition-all;
   }
 
   .input-field {
@@ -66,7 +66,7 @@
   }
 
   .sidebar-link {
-    @apply flex items-center gap-4 px-4 py-3 rounded-xl text-text-muted hover:text-white hover:bg-white/5 transition-all;
+    @apply flex items-center gap-3 sm:gap-4 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl text-text-muted hover:text-white hover:bg-white/5 transition-all;
   }
 
   .sidebar-link.active {
@@ -102,6 +102,12 @@
 
   .auth-input-password {
     @apply pr-12;
+  }
+}
+
+@media (max-width: 640px) {
+  .glass {
+    border-radius: 1rem;
   }
 }
 

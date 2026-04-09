@@ -116,14 +116,14 @@ export const Trending = () => {
   const showEmpty = !feedLoading && confessions.length === 0;
 
   return (
-    <div className="flex-1 max-w-6xl mx-auto space-y-12 py-12 px-8">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+    <div className="flex-1 max-w-6xl mx-auto space-y-8 sm:space-y-12 py-6 sm:py-10 lg:py-12 px-1 sm:px-3 lg:px-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-8">
         <div className="space-y-4">
           <div className="flex items-center gap-3 bg-primary/10 w-fit px-4 py-2 rounded-full border border-primary/20">
             <TrendingUp className="w-5 h-5 text-primary" />
             <span className="text-xs font-black uppercase tracking-widest text-primary">Live trends</span>
           </div>
-          <h1 className="text-6xl font-display font-black tracking-tighter leading-none">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-black tracking-tighter leading-[1.05]">
             What&apos;s the world <br /> <span className="text-secondary italic">whispering</span> about?
           </h1>
           <p className="text-sm text-white/45 max-w-lg">
@@ -139,7 +139,7 @@ export const Trending = () => {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter topics & whispers…"
-            className="w-full bg-white/5 border border-border rounded-2xl pl-12 pr-4 py-4 focus:outline-none focus:border-secondary/50 focus:bg-white/10 transition-all font-medium text-sm"
+            className="w-full bg-white/5 border border-border rounded-xl sm:rounded-2xl pl-11 sm:pl-12 pr-3 sm:pr-4 py-2.5 sm:py-4 focus:outline-none focus:border-secondary/50 focus:bg-white/10 transition-all font-medium text-sm"
             aria-label="Filter trends"
           />
         </div>
@@ -168,7 +168,7 @@ export const Trending = () => {
               <Link
                 href={`/confession/${topPick.id}`}
                 className={cn(
-                  "block group relative rounded-[2.5rem] p-8 md:p-10 overflow-hidden border border-white/5 cursor-pointer transition-all duration-500 hover:scale-[1.005] hover:shadow-2xl",
+                  "block group relative rounded-2xl sm:rounded-[2.5rem] p-5 sm:p-8 md:p-10 overflow-hidden border border-white/5 cursor-pointer transition-all duration-500 hover:scale-[1.005] hover:shadow-2xl",
                   "bg-gradient-to-br from-primary/30 via-background to-secondary/20",
                 )}
               >
@@ -183,7 +183,7 @@ export const Trending = () => {
                       </div>
                       <p className="text-xs font-black uppercase tracking-widest text-secondary/90">Top whisper</p>
                     </div>
-                    <h2 className="font-display font-black tracking-tight text-3xl md:text-5xl leading-tight">
+                    <h2 className="font-display font-black tracking-tight text-2xl sm:text-3xl md:text-5xl leading-tight">
                       {excerpt(topPick.content, 220)}
                     </h2>
                     <p className="text-sm font-bold text-white/40">
@@ -233,7 +233,7 @@ export const Trending = () => {
             )}
 
             {smallHashtags.length > 0 && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 {smallHashtags.map((row, index) => {
                   const TopicIcon = ICON_ROTATION[index % ICON_ROTATION.length];
                   return (
@@ -291,13 +291,13 @@ export const Trending = () => {
       )}
 
       {!feedLoading && !showEmpty && (
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
           {statsStrip.map((stat, i) => {
             const StatIcon = stat.icon;
             return (
               <div
                 key={stat.label}
-                className="glass rounded-3xl p-8 space-y-4 hover:bg-white/5 transition-all group"
+                className="glass rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-4 hover:bg-white/5 transition-all group"
               >
                 <div
                   className={cn(

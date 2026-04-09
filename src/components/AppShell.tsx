@@ -12,6 +12,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const { user, isLoading } = useAuth();
+  const [mobileNavOpen, setMobileNavOpen] = React.useState(false);
   const isAuthPage = pathname === "/auth";
   const isPublicConfession = pathname?.startsWith("/confession/");
   const isPublicUserPage = pathname?.startsWith("/u/");
@@ -28,6 +29,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       router.replace("/");
     }
   }, [isLoading, isAuthPage, isPublicConfession, isPublicUserPage, pathname, router, user]);
+
+  React.useEffect(() => {
+    setMobileNavOpen(false);
+  }, [pathname]);
 
   if (isLoading) {
     return (
@@ -61,10 +66,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen bg-background text-white selection:bg-primary/30 selection:text-primary">
-      <Sidebar />
-      <main className="flex-1 ml-64 min-h-screen flex flex-col">
-        <TopNav />
-        <div className="flex-1 flex gap-8 p-8 overflow-x-hidden">
+      <Sidebar mobileOpen={mobileNavOpen} onMobileClose={() => setMobileNavOpen(false)} />
+      <main className="flex-1 min-h-screen flex flex-col lg:ml-64">
+        <TopNav onMenuClick={() => setMobileNavOpen(true)} />
+        <div className="flex-1 flex gap-3 md:gap-5 xl:gap-8 px-3 py-4 sm:px-4 sm:py-6 lg:px-8 lg:py-8 pb-24 lg:pb-8 overflow-x-hidden">
           <div className="flex-1 min-w-0">
             <AnimatePresence mode="wait">
               <motion.div

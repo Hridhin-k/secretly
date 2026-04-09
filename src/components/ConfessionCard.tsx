@@ -56,20 +56,20 @@ export const ConfessionCard: React.FC<ConfessionCardProps> = ({ confession }) =>
 
   return (
     <div className={cn(
-      "relative group rounded-3xl p-6 border border-border overflow-hidden transition-all duration-500 hover:scale-[1.01] hover:shadow-2xl",
+      "relative group rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-border overflow-hidden transition-all duration-500 hover:scale-[1.01] hover:shadow-2xl",
       ATMOSPHERES[confession.atmosphere]
     )}>
       {/* Background Glow */}
       <div className="absolute -top-24 -right-24 w-64 h-64 bg-primary/10 blur-[100px] pointer-events-none group-hover:bg-primary/20 transition-all duration-700" />
       
       {/* Header */}
-      <div className="flex items-center justify-between mb-6 relative z-10">
+      <div className="flex items-center justify-between mb-4 sm:mb-6 relative z-10 gap-2">
         <div className="flex items-center gap-3">
           <div className="relative">
             <img 
               src={safeAvatarSrc(confession.authorAvatar)} 
               alt={confession.authorName}
-              className="w-12 h-12 rounded-2xl object-cover border-2 border-white/10"
+              className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl object-cover border-2 border-white/10"
               referrerPolicy="no-referrer"
             />
             <div className="absolute -bottom-1 -right-1 bg-background p-1 rounded-lg border border-border shadow-lg">
@@ -98,7 +98,7 @@ export const ConfessionCard: React.FC<ConfessionCardProps> = ({ confession }) =>
           {menuOpen && (
             <div
               ref={menuRef}
-              className="absolute right-0 mt-2 w-52 rounded-xl border border-white/10 bg-background/95 backdrop-blur p-1.5 shadow-2xl z-20"
+              className="absolute right-0 mt-2 w-48 sm:w-52 rounded-xl border border-white/10 bg-background/95 backdrop-blur p-1.5 shadow-2xl z-20"
             >
               <button
                 type="button"
@@ -152,7 +152,7 @@ export const ConfessionCard: React.FC<ConfessionCardProps> = ({ confession }) =>
 
       {/* Content */}
       <Link href={`/confession/${confession.id}`} className="relative z-10 space-y-4 block">
-        <p className="text-lg leading-relaxed text-white/90 font-medium">
+        <p className="text-base sm:text-lg leading-relaxed text-white/90 font-medium">
           {confession.content}
         </p>
 
@@ -200,8 +200,8 @@ export const ConfessionCard: React.FC<ConfessionCardProps> = ({ confession }) =>
       </Link>
 
       {/* Footer Actions */}
-      <div className="flex items-center justify-between mt-8 pt-6 border-t border-white/10 relative z-10">
-        <div className="flex items-center gap-4 flex-wrap">
+      <div className="flex flex-col gap-3 sm:gap-4 sm:flex-row sm:items-center sm:justify-between mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-white/10 relative z-10">
+        <div className="flex items-center gap-2 sm:gap-4 flex-wrap">
           <button
             type="button"
             disabled={!interactive}
@@ -209,7 +209,7 @@ export const ConfessionCard: React.FC<ConfessionCardProps> = ({ confession }) =>
             onClick={() => interactive && reactToConfession(confession.id, "like")}
             className="flex items-center gap-2 group/btn disabled:opacity-40"
           >
-            <div className="p-2.5 rounded-full bg-white/5 group-hover/btn:bg-red-500/10 transition-all">
+            <div className="p-2 sm:p-2.5 rounded-full bg-white/5 group-hover/btn:bg-red-500/10 transition-all">
               <Heart className="w-5 h-5 text-white/40 group-hover/btn:text-red-500 transition-all" />
             </div>
             <span className="text-sm font-bold text-white/40 group-hover/btn:text-red-500">{reactions.like}</span>
@@ -240,16 +240,16 @@ export const ConfessionCard: React.FC<ConfessionCardProps> = ({ confession }) =>
           </button>
           
           <Link href={`/confession/${confession.id}`} className="flex items-center gap-2 group/btn">
-            <div className="p-2.5 rounded-full bg-white/5 group-hover/btn:bg-secondary/10 transition-all">
+            <div className="p-2 sm:p-2.5 rounded-full bg-white/5 group-hover/btn:bg-secondary/10 transition-all">
               <MessageCircle className="w-5 h-5 text-white/40 group-hover/btn:text-secondary transition-all" />
             </div>
             <span className="text-sm font-bold text-white/40 group-hover/btn:text-secondary">{confession.comments}</span>
           </Link>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 self-end sm:self-auto">
         <button onClick={() => shareConfessionCard(confession)} className="flex items-center gap-2 group/btn">
-          <div className="p-2.5 rounded-full bg-white/5 group-hover/btn:bg-primary/10 transition-all">
+          <div className="p-2 sm:p-2.5 rounded-full bg-white/5 group-hover/btn:bg-primary/10 transition-all">
             <Share2 className="w-5 h-5 text-white/40 group-hover/btn:text-primary transition-all" />
           </div>
           <span className="text-sm font-bold text-white/40 group-hover/btn:text-primary">{confession.shares}</span>
@@ -258,7 +258,7 @@ export const ConfessionCard: React.FC<ConfessionCardProps> = ({ confession }) =>
           type="button"
           disabled={!interactive}
           onClick={() => interactive && toggleBookmark(confession.id)}
-          className="p-2.5 rounded-full bg-white/5 hover:bg-white/10 transition-all disabled:opacity-40"
+          className="p-2 sm:p-2.5 rounded-full bg-white/5 hover:bg-white/10 transition-all disabled:opacity-40"
         >
           <Bookmark className={cn("w-5 h-5", isBookmarked ? "text-primary" : "text-white/40")} />
         </button>
@@ -266,7 +266,7 @@ export const ConfessionCard: React.FC<ConfessionCardProps> = ({ confession }) =>
           type="button"
           disabled={!interactive}
           onClick={() => interactive && reportTarget("confession", confession.id, "inappropriate")}
-          className="p-2.5 rounded-full bg-white/5 hover:bg-red-500/10 transition-all disabled:opacity-40"
+          className="p-2 sm:p-2.5 rounded-full bg-white/5 hover:bg-red-500/10 transition-all disabled:opacity-40"
         >
           <Flag className="w-5 h-5 text-white/40 hover:text-red-400" />
         </button>

@@ -78,7 +78,7 @@ export const NewConfessionModal: React.FC<NewConfessionModalProps> = ({ isOpen, 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center p-2 sm:p-4 lg:p-6 overflow-y-auto">
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -96,18 +96,18 @@ export const NewConfessionModal: React.FC<NewConfessionModalProps> = ({ isOpen, 
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             className={cn(
-              "relative w-full max-w-2xl max-h-[92dvh] overflow-y-auto rounded-[2rem] sm:rounded-[3rem] border border-white/10 p-5 sm:p-10 shadow-2xl transition-all duration-700",
+              "relative w-full max-w-2xl max-h-[92dvh] overflow-y-auto rounded-[1.5rem] sm:rounded-[3rem] border border-white/10 p-4 sm:p-6 lg:p-10 shadow-2xl transition-all duration-700",
               ATMOSPHERES[atmosphere],
             )}
           >
             {/* Header */}
-            <div className="flex items-center justify-between mb-8">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center border border-white/10">
+            <div className="flex items-center justify-between mb-5 sm:mb-8">
+              <div className="flex items-center gap-3 sm:gap-4">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white/10 rounded-xl sm:rounded-2xl flex items-center justify-center border border-white/10">
                   <Sparkles className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <h2 id="whisper-dialog-title" className="text-2xl font-display font-black tracking-tight">
+                  <h2 id="whisper-dialog-title" className="text-xl sm:text-2xl font-display font-black tracking-tight">
                     Whisper a Secret
                   </h2>
                   <p className="text-xs text-white/40 font-black uppercase tracking-widest">Anonymous & Encrypted</p>
@@ -115,14 +115,14 @@ export const NewConfessionModal: React.FC<NewConfessionModalProps> = ({ isOpen, 
               </div>
               <button 
                 onClick={onClose}
-                className="p-3 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 transition-all"
+                className="p-2.5 sm:p-3 bg-white/5 border border-white/10 rounded-xl sm:rounded-2xl hover:bg-white/10 transition-all"
               >
                 <X className="w-6 h-6 text-white/40" />
               </button>
             </div>
 
             {/* Input Area */}
-            <div className="space-y-6">
+            <div className="space-y-5 sm:space-y-6">
               <div className="rounded-2xl border border-white/10 bg-white/5 p-2">
                 <p className="text-[10px] font-black uppercase tracking-widest text-white/45 px-2 pb-2">
                   Post visibility
@@ -159,19 +159,19 @@ export const NewConfessionModal: React.FC<NewConfessionModalProps> = ({ isOpen, 
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 placeholder="What's on your mind? Share it secretly..."
-                className="w-full h-32 sm:h-44 bg-transparent border-none focus:ring-0 text-xl sm:text-2xl font-medium placeholder:text-white/20 resize-none"
+                className="w-full h-28 sm:h-40 lg:h-44 bg-transparent border-none focus:ring-0 text-lg sm:text-2xl font-medium placeholder:text-white/20 resize-none"
               />
 
               {/* Atmosphere Selection */}
               <div className="space-y-4">
                 <label className="text-[10px] font-black uppercase tracking-widest text-white/40 ml-2">Choose Atmosphere</label>
-                <div className="flex flex-wrap gap-4">
+                <div className="flex flex-wrap gap-2 sm:gap-4">
                   {atmospheres.map((atm) => (
                     <button
                       key={atm.id}
                       onClick={() => setAtmosphere(atm.id)}
                       className={cn(
-                        "flex items-center gap-3 px-4 py-2 rounded-xl border transition-all group",
+                        "flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 rounded-xl border transition-all group",
                         atmosphere === atm.id 
                           ? "bg-white/10 border-white/40 shadow-lg" 
                           : "bg-white/5 border-white/5 hover:bg-white/10"
@@ -189,7 +189,7 @@ export const NewConfessionModal: React.FC<NewConfessionModalProps> = ({ isOpen, 
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as ConfessionCategory)}
@@ -234,20 +234,12 @@ export const NewConfessionModal: React.FC<NewConfessionModalProps> = ({ isOpen, 
                   />
                   Disappearing confession (auto-delete in 24h)
                 </label>
-                <label className="flex items-center gap-3 text-sm text-white/70 md:col-span-2">
-                  <input
-                    type="checkbox"
-                    checked={vaultOnly}
-                    onChange={(e) => setVaultOnly(e.target.checked)}
-                  />
-                  Post privately (Vault only) — do not show in community feed
-                </label>
               </div>
               {error && <p className="text-sm text-red-400">{error}</p>}
 
               {/* Toolbar */}
-              <div className="flex items-center justify-between pt-8 border-t border-white/10">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-5 sm:pt-8 border-t border-white/10">
+                <div className="flex items-center gap-2 order-2 sm:order-1">
                   {[ImageIcon, Smile, Hash, Shield].map((Icon, i) => (
                     <button key={i} className="p-3 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 hover:border-primary/50 transition-all group">
                       <Icon className="w-5 h-5 text-white/40 group-hover:text-primary transition-all" />
@@ -255,8 +247,8 @@ export const NewConfessionModal: React.FC<NewConfessionModalProps> = ({ isOpen, 
                   ))}
                 </div>
 
-                <div className="flex items-center gap-6">
-                  <div className="text-right hidden sm:block">
+                <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-6 order-1 sm:order-2">
+                  <div className="text-right">
                     <p className="text-[10px] font-black uppercase tracking-widest text-white/20">Character Limit</p>
                     <p className={cn(
                       "text-sm font-bold",
@@ -269,9 +261,9 @@ export const NewConfessionModal: React.FC<NewConfessionModalProps> = ({ isOpen, 
                   <button 
                     disabled={!content.trim() || content.length > 280}
                     onClick={handleSubmit}
-                    className="btn-primary px-10 py-4 flex items-center gap-3 disabled:opacity-50 disabled:scale-100 group"
+                    className="btn-primary px-6 sm:px-10 py-3 sm:py-4 flex items-center gap-2 sm:gap-3 disabled:opacity-50 disabled:scale-100 group"
                   >
-                    <span className="text-lg">Whisper</span>
+                    <span className="text-base sm:text-lg">Whisper</span>
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-all" />
                   </button>
                 </div>

@@ -239,7 +239,7 @@ export const Vault = () => {
 
   if (hideStaticData) {
     return (
-      <div className="flex-1 max-w-5xl mx-auto space-y-10 py-12 px-8">
+      <div className="flex-1 max-w-5xl mx-auto space-y-8 sm:space-y-10 py-6 sm:py-10 lg:py-12 px-1 sm:px-3 lg:px-8">
         <h1 className="text-4xl font-display font-black tracking-tight">Vault</h1>
         {profileWhispers}
         <p className="max-w-xl text-white/50">
@@ -251,17 +251,17 @@ export const Vault = () => {
   }
 
   return (
-    <div className="flex-1 max-w-5xl mx-auto space-y-12 py-12 px-8">
-      <div className="relative rounded-[2.5rem] p-8 md:p-10 overflow-hidden bg-gradient-to-br from-surface to-background border border-white/5">
+    <div className="flex-1 max-w-5xl mx-auto space-y-8 sm:space-y-12 py-6 sm:py-10 lg:py-12 px-1 sm:px-3 lg:px-8">
+      <div className="relative rounded-2xl sm:rounded-[2.5rem] p-4 sm:p-8 md:p-10 overflow-hidden bg-gradient-to-br from-surface to-background border border-white/5">
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-primary/10 blur-[120px] pointer-events-none" />
         
-        <div className="relative z-10 flex flex-col md:flex-row items-center gap-10">
+        <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 sm:gap-10">
           <div className="relative group">
             <div className="absolute -inset-4 bg-gradient-to-r from-primary to-secondary rounded-[2.5rem] opacity-20 blur-2xl group-hover:opacity-40 transition-all duration-700" />
             <img 
               src={safeAvatarSrc(user && isCommunityFeed ? user.avatar : appData.vault.profile.avatar)}
               alt="Profile" 
-              className="relative w-40 h-40 rounded-[2rem] object-cover border-4 border-background shadow-2xl"
+              className="relative w-28 h-28 sm:w-40 sm:h-40 rounded-2xl sm:rounded-[2rem] object-cover border-4 border-background shadow-2xl"
               referrerPolicy="no-referrer"
             />
             <div className="absolute -bottom-2 -right-2 bg-primary p-3 rounded-2xl border-4 border-background shadow-xl">
@@ -271,7 +271,7 @@ export const Vault = () => {
 
           <div className="flex-1 text-center md:text-left space-y-4">
             <div className="flex flex-col md:flex-row md:items-center gap-4">
-              <h1 className="text-5xl font-display font-black tracking-tighter">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-black tracking-tighter break-words">
                 {profileMeta?.username ?? (user && isCommunityFeed ? user.username : appData.vault.profile.name)}
               </h1>
               <div className="flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full w-fit mx-auto md:mx-0">
@@ -280,13 +280,13 @@ export const Vault = () => {
               </div>
             </div>
             
-            <p className="text-lg text-white/50 font-medium max-w-xl">
+            <p className="text-sm sm:text-base lg:text-lg text-white/50 font-medium max-w-xl">
               {user && isCommunityFeed
                 ? `${profileMeta?.levelLabel ?? user.levelLabel} · ${myConfessions.length} whisper${myConfessions.length === 1 ? "" : "s"}`
                 : appData.vault.profile.bio}
             </p>
 
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-8 pt-4">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 sm:gap-8 pt-3 sm:pt-4">
               {(user && isCommunityFeed
                 ? [
                     { label: "Whispers", value: String(myConfessions.length), icon: "MessageCircle" as const },
@@ -468,8 +468,8 @@ export const Vault = () => {
         )}
       </section>
 
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-        <section className="xl:col-span-2 glass rounded-3xl p-6 space-y-4">
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6">
+        <section className="xl:col-span-2 glass rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-4">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-primary/10 rounded-xl border border-primary/20">
               <Shield className="w-5 h-5 text-primary" />
@@ -501,7 +501,7 @@ export const Vault = () => {
           </div>
         </section>
 
-        <section className="glass rounded-3xl p-6 space-y-4">
+        <section className="glass rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-4">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-secondary/10 rounded-xl border border-secondary/20">
               <Users className="w-5 h-5 text-secondary" />

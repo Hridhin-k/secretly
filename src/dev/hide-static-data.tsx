@@ -2,8 +2,6 @@
 
 import React from "react";
 
-const STORAGE_KEY = "secretly.hideStaticData";
-
 type HideStaticContextValue = {
   hideStaticData: boolean;
   toggleHideStaticData: () => void;
@@ -23,27 +21,9 @@ export const CORE_NAV_ITEMS = [
 ];
 
 export function HideStaticDataProvider({ children }: { children: React.ReactNode }) {
-  const [hideStaticData, setHideStaticData] = React.useState(false);
-
-  React.useEffect(() => {
-    try {
-      setHideStaticData(sessionStorage.getItem(STORAGE_KEY) === "1");
-    } catch {
-      setHideStaticData(false);
-    }
-  }, []);
-
-  const toggleHideStaticData = React.useCallback(() => {
-    setHideStaticData((prev) => {
-      const next = !prev;
-      try {
-        sessionStorage.setItem(STORAGE_KEY, next ? "1" : "0");
-      } catch {
-        /* ignore */
-      }
-      return next;
-    });
-  }, []);
+  // Static/demo content is always enabled.
+  const hideStaticData = false;
+  const toggleHideStaticData = React.useCallback(() => {}, []);
 
   const value = React.useMemo(
     () => ({ hideStaticData, toggleHideStaticData }),
@@ -57,21 +37,7 @@ export function useHideStaticData() {
   return React.useContext(HideStaticContext);
 }
 
+// Kept for compatibility with stale HMR/module references.
 export function StaticDataDevButton() {
-  const { hideStaticData, toggleHideStaticData } = useHideStaticData();
-
-  if (process.env.NODE_ENV === "production") {
-    return null;
-  }
-
-  return (
-    <button
-      type="button"
-      onClick={toggleHideStaticData}
-      className="fixed bottom-4 right-4 z-[500] rounded-full border border-white/20 bg-background/90 px-4 py-2 text-xs font-bold uppercase tracking-widest text-white/80 shadow-lg backdrop-blur-md transition-all hover:border-primary/50 hover:text-primary"
-      title="Toggle seeded JSON / mock marketing content (saved in sessionStorage)"
-    >
-      {hideStaticData ? "Static data: off" : "Static data: on"}
-    </button>
-  );
+  return null;
 }

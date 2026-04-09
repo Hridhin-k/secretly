@@ -77,7 +77,7 @@ export const ConfessionDetail = () => {
 
   if (remoteLoading && !confession) {
     return (
-      <div className="flex-1 max-w-4xl mx-auto py-10 px-6 space-y-4">
+      <div className="flex-1 max-w-4xl mx-auto py-6 sm:py-10 px-1 sm:px-4 lg:px-6 space-y-4">
         <div className="h-8 w-40 rounded-lg bg-white/10 animate-pulse" />
         <div className="h-64 rounded-3xl bg-white/5 animate-pulse" />
       </div>
@@ -85,13 +85,13 @@ export const ConfessionDetail = () => {
   }
 
   if (!confession) {
-    return <div className="flex-1 max-w-4xl mx-auto py-10 px-6 text-white/60">Confession not found.</div>;
+    return <div className="flex-1 max-w-4xl mx-auto py-6 sm:py-10 px-1 sm:px-4 lg:px-6 text-white/60">Confession not found.</div>;
   }
 
   const canDelete = Boolean(user && confession.authorId === user.id);
 
   return (
-    <div className="flex-1 max-w-4xl mx-auto space-y-8 py-10 px-6">
+    <div className="flex-1 max-w-4xl mx-auto space-y-6 sm:space-y-8 py-6 sm:py-10 px-1 sm:px-4 lg:px-6">
       <div className="flex items-center justify-between gap-4">
         <button
           type="button"
@@ -123,7 +123,7 @@ export const ConfessionDetail = () => {
         <h3 className="text-2xl font-display font-black tracking-tight">Comments ({comments.length})</h3>
 
         {user ? (
-          <div className="glass rounded-3xl p-6 flex gap-4 items-start">
+          <div className="glass rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex gap-3 sm:gap-4 items-start">
             <img
               src={safeAvatarSrc(hideStaticData && user ? user.avatar : appData.confessionDetail.composerAvatar)}
               alt=""
@@ -146,7 +146,7 @@ export const ConfessionDetail = () => {
                 placeholder={replyTarget ? `Reply to ${replyTarget.authorName}...` : "Write a supportive whisper..."}
                 className="w-full bg-white/5 border border-white/10 rounded-2xl p-4 text-sm focus:outline-none focus:border-primary/50 transition-all min-h-[100px] resize-none"
               />
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <button type="button" className="p-2 hover:bg-white/5 rounded-lg transition-all text-white/40 hover:text-primary">
                     <ImageIcon className="w-5 h-5" />
@@ -211,7 +211,7 @@ export const ConfessionDetail = () => {
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: (index + 1) * 0.1 }}
-                className="glass rounded-3xl p-6 flex gap-4"
+                className="glass rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex gap-3 sm:gap-4"
               >
                 <img
                   src={safeAvatarSrc(comment.authorAvatar)}
@@ -253,7 +253,7 @@ export const ConfessionDetail = () => {
                   {comments
                     .filter((reply) => reply.parentId === comment.id)
                     .map((reply) => (
-                      <div key={reply.id} className="mt-3 ml-4 p-3 rounded-xl border border-white/10 bg-white/5">
+                      <div key={reply.id} className="mt-3 ml-2 sm:ml-4 p-3 rounded-xl border border-white/10 bg-white/5">
                         <p className="text-xs text-white/50">
                           {reply.authorName} • {reply.timestamp}
                         </p>
